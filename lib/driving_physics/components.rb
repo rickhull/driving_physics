@@ -182,8 +182,8 @@ module DrivingPhysics
     REVERSE_RATIO = -1/10r
     NEUTRAL = 0
     NEUTRAL_RATIO = 0
-    CLUTCH_ENGAGED = 1.0
-    CLUTCH_DISENGAGED = 0.0
+    #CLUTCH_ENGAGED = 1.0
+    #CLUTCH_DISENGAGED = 0.0
     
     # DEFAULTS
     RATIOS = [1/5r, 2/5r, 5/9r, 5/7r, 1r, 5/4r]
@@ -191,9 +191,9 @@ module DrivingPhysics
     EFFICIENCY = 0.95
 
     # PHYSICAL CONSTRAINTS
-    MIN_GEAR_RADIUS = 0.05
-    MAX_GEAR_RADIUS = 0.25
-    GEAR_EXTENT = 0.02
+    #MIN_GEAR_RADIUS = 0.05
+    #MAX_GEAR_RADIUS = 0.25
+    #GEAR_EXTENT = 0.02
 
     def initialize(gears: RATIOS,
                    final_drive: FINAL_DRIVE,
