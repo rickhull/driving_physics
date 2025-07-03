@@ -5,9 +5,10 @@
 # Components have a class.  Any class - often denoted klass - a component class.
 # Systems take action with an update method.
 # A World orchestrates everything.
-# Entities are simply an integer ID, assigned by the World.
+# Entities are simply an integer ID, assigned by the World, registered with:
 # Components are attached to Entities in the World.
 # Systems query the World for Components and update associated Entities.
+# Entities have state in that their Components have state.
 #
 
 # On time:
@@ -15,7 +16,7 @@
 #   TARGET_HZ = 100, dt = 1/100r
 # Physical timekeeping is Float, via World.wall_time
 #   The simulation loop will adjust to maintain TARGET_HZ
-# Physical calculation is Float, as calculations are reset every frame
+# Most physical calculations are Float
 #   Theta, Omega, Alpha, Torque, Radius, Mass, Inertia -- all floats
 # Simulation time is deterministic, and so may exceed wall clock time.
 # If the simulation time is less than wall clock time, sleep to maintain
