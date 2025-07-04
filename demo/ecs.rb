@@ -2,10 +2,10 @@ require 'driving_physics/world'
 require 'driving_physics/systems'
 
 # let's build an engine
-
 include DrivingPhysics
 world = World.new
 
+# create entity, add components
 engine_id = world.create_entity
 world.add(engine_id, CombustionEngine.new)
 world.add(engine_id, VehicleControls.new)

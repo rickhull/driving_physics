@@ -146,18 +146,28 @@ module DrivingPhysics
     end
   end
 
-  class VehicleControls < Struct.new(:ignition, :throttle, :clutch,
-                                     :gear, :steer)
+
+  # the pedals go from 0.0 to 1.0
+  # clutch has an inverted meaning, where clutch_pedal 0.0 means clutch
+  # value 1.0 (fully engaged).  When the pedal goes in, clutch_pedal is 1.0,
+  # meaning clutch value 0.0 (totallly disengaged).
+  class VehicleControls < Struct.new(:ignition,
+                                     :throttle_pedal,
+                                     :brake_pedal,
+                                     :clutch_pedal,
+                                     :gear,
+                                     :steer)
     def initialize(ignition: false, 
-                   throttle: 0.0,
-                   clutch: Gearbox::CLUTCH_ENGAGED, # clutch pedal out
+                   throttle_pedal: 0.0,
+                   brake_pedal: 0.0,
+                   clutch_pedal: 0.0, 
                    gear: 0,                         # neutral
                    steer: 0.0)                      # center;(-1.0..1.0) (L..R)
-      super(ignition, throttle, clutch, gear, steer)
+      super(ignition, throttle_pedal, brake_pedal, clutch_pedal, gear, steer)
     end
 
     def shift(new_gear)
-      # depress clutch pedal (towards 0.0)
+      # depress clutch pedal (towards 1.0)
       # select new gear
       # blip throttle (rev match)
       # release clutch (towards 1.0)
@@ -175,15 +185,15 @@ module DrivingPhysics
     attr_reader :gears, :final_drive, :efficiency
     
     # STATE
-    attr_reader :drive_omega, :drive_torque
+    attr_reader :clutch, :drive_omega, :drive_torque
 
     # CONSTANTS
     REVERSE = -1
     REVERSE_RATIO = -1/10r
     NEUTRAL = 0
     NEUTRAL_RATIO = 0
-    #CLUTCH_ENGAGED = 1.0
-    #CLUTCH_DISENGAGED = 0.0
+    CLUTCH_ENGAGED = 1.0
+    CLUTCH_DISENGAGED = 0.0
     
     # DEFAULTS
     RATIOS = [1/5r, 2/5r, 5/9r, 5/7r, 1r, 5/4r]

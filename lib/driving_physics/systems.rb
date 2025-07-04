@@ -1,7 +1,10 @@
 require 'driving_physics/components'
 
 module DrivingPhysics
-  class UserInputSystem
+
+  # read VehicleControls (User Input)
+  # update EngineSystems
+  class ControlSystem
     RPM_LOWER_BOUND = 500
     
     def update(world, dt)
@@ -56,6 +59,18 @@ module DrivingPhysics
     end
   end
 
+  class BrakingSystem
+  end
+
+  class EngineTorqueSystem
+  end
+
+  class DrivetrainSystem
+  end
+
+  class PhysicsIntegrationSystem
+  end
+  
   # apply torque to the crankshaft
   class CombustionEngineSystem
     IDLE_THROTTLE = 0.05
