@@ -7,12 +7,15 @@ world = World.new
 
 # create entity, add components
 engine_id = world.create_entity
-world.add(engine_id, CombustionEngine.new)
-world.add(engine_id, VehicleControls.new)
+engine = world.add(engine_id, CombustionEngine.new)
+controls = world.add(engine_id, VehicleControls.new)
+gearbox = world.add(engine_id, Gearbox.new)
 
 # add systems; order matters
-world.systems = [UserInputSystem.new,
-                 CombustionEngineSystem.new]
+world.systems = [ControlSystem.new,
+                 EngineTorqueSystem.new,
+                 DrivetrainSystem.new,
+                 PhysicsIntegrationSystem.new]
 
 # start the simulation
 accumulator = Rational(0)
@@ -33,19 +36,16 @@ while world.time < 10.0
   end
 
   # fake render
-  sleep world.dt * (1 + rand(4))
+  sleep world.dt * 2
+#  sleep world.dt * (1 + rand(4))
 
   # actual render: print status report
-  engine = world.get!(engine_id, CombustionEngine)
-  controls = world.get!(engine_id, VehicleControls)
+  key = :off
+  key = :on if controls.key_on?
+  key = :cranking if controls.key_cranking?
   
-  puts format("%.2f | Thr: %.3f | Cl: %0.1f | Gr: %i | Tq: %.1f Nm | " +
-              "Net: %.1f Nm | RPM: %i",
+  puts format("%.2f | Key: %s | Gear: %i | Clutch: %.2f | RPM: %i",
               world.time,
-              controls.throttle,
-              controls.clutch,
-              controls.gear,
-              engine.torque,
-              engine.net_torque,
+              key, controls.gear, controls.clutch_pedal,
               engine.rpm)
 end
